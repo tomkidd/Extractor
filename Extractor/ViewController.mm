@@ -7,6 +7,14 @@
 
 #import "ViewController.h"
 #include "cli/extract.hpp"
+#include "util/log.hpp"
+
+// innoextract's error/warning counters are static and never reset, since the real
+// CLI only runs once per process. Reset them so "Done with N errors" is per-run.
+static void resetLogCounts() {
+    logger::total_errors = 0;
+    logger::total_warnings = 0;
+}
 
 @implementation ViewController
 
@@ -73,15 +81,19 @@
     std::ostringstream local;
     
     auto cout_buff = std::cout.rdbuf(); // save pointer to std::cout buffer
+    auto cerr_buff = std::cerr.rdbuf(); // and std::cerr, where errors/warnings go
      
     std::cout.rdbuf(local.rdbuf()); // substitute internal std::cout buffer with
                                     // buffer of 'local' object
+    std::cerr.rdbuf(local.rdbuf());
 
     // now std::cout work with 'local' buffer
+    resetLogCounts();
     cli_main((int)array.count, cArrayFromNSArray(array));
 
     // go back to old buffer
     std::cout.rdbuf(cout_buff);
+    std::cerr.rdbuf(cerr_buff);
     
     [_textOutput setString:[NSString stringWithCString:local.str().c_str() encoding:NSUTF8StringEncoding]];
     [_textOutput scrollToEndOfDocument:self];
@@ -133,15 +145,19 @@
     std::ostringstream local;
     
     auto cout_buff = std::cout.rdbuf(); // save pointer to std::cout buffer
+    auto cerr_buff = std::cerr.rdbuf(); // and std::cerr, where errors/warnings go
      
     std::cout.rdbuf(local.rdbuf()); // substitute internal std::cout buffer with
                                     // buffer of 'local' object
+    std::cerr.rdbuf(local.rdbuf());
 
     // now std::cout work with 'local' buffer
+    resetLogCounts();
     cli_main((int)array.count, cArrayFromNSArray(array));
 
     // go back to old buffer
     std::cout.rdbuf(cout_buff);
+    std::cerr.rdbuf(cerr_buff);
     
     [_textOutput setString:[NSString stringWithCString:local.str().c_str() encoding:NSUTF8StringEncoding]];
     [_textOutput scrollToEndOfDocument:self];
@@ -189,6 +205,7 @@
     std::ostringstream local;
     auto cout_buff = std::cout.rdbuf();
     std::cout.rdbuf(local.rdbuf());
+    resetLogCounts();
     cli_main((int)array.count, cArrayFromNSArray(array));
     std::cout.rdbuf(cout_buff);
     
