@@ -723,6 +723,7 @@
 					"$(PROJECT_DIR)/innoextract/",
 					"$(PROJECT_DIR)/boost/include",
 				);
+				INFOPLIST_KEY_CFBundleDisplayName = Extractor;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
@@ -735,8 +736,8 @@
 					"$(PROJECT_DIR)/xz/lib",
 					"$(PROJECT_DIR)/boost/lib",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 14.6;
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.1;
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_LDFLAGS = (
 					"-fuse-linker-plugin",
@@ -772,6 +773,7 @@
 					"$(PROJECT_DIR)/innoextract/",
 					"$(PROJECT_DIR)/boost/include",
 				);
+				INFOPLIST_KEY_CFBundleDisplayName = Extractor;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
@@ -784,8 +786,8 @@
 					"$(PROJECT_DIR)/xz/lib",
 					"$(PROJECT_DIR)/boost/lib",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 14.6;
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.1;
 				OTHER_LDFLAGS = (
 					"-fuse-linker-plugin",
 					"-Wl,-search_paths_first",
