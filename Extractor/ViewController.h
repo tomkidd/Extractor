@@ -15,6 +15,8 @@
 @property (weak) IBOutlet NSTextField *textInputFile;
 @property (weak) IBOutlet NSTextField *textOutputDirectory;
 @property (weak) IBOutlet NSTextField *textLink;
+@property (weak) IBOutlet NSTextField *labelLanguage;
+@property (weak) IBOutlet NSPopUpButton *popupLanguage;
 
 int cli_main(int argc, char * argv[]);
 
